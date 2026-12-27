@@ -1,0 +1,64 @@
+{
+  "name": "@local/dsh-inline-suggest",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "输入建议 · 根据最近对话和当前草稿预测下一句话，Tab 接受，Esc 忽略。",
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "inline-suggestions",
+    "autocomplete",
+    "cordis"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon.svg": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.2-alpha.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linanbuan/dsh-inline-suggest.git"
+  },
+  "homepage": "https://github.com/linanbuan/dsh-inline-suggest#readme",
+  "bugs": {
+    "url": "https://github.com/linanbuan/dsh-inline-suggest/issues"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "test/*.mjs"
+  ]
+}

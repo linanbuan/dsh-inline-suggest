@@ -1,0 +1,3 @@
+- insert:
+    - id: inline-suggest
+      name: '@local/dsh-inline-suggest'
